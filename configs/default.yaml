@@ -1,0 +1,25 @@
+# Configuration for Bayes-Proxy Channel Experiments
+# All hyperparameters in one place for reproducibility.
+
+ensemble:
+  ensemble_size: 5
+  epochs: 200
+  batch_size: 256
+  lr: 0.1
+  weight_decay: 5.0e-4
+  device: cuda
+  output_dir: results
+
+hypA:
+  results_dir: results
+  # CIFAR-10H is auto-downloaded from GitHub
+
+hypB:
+  results_dir: results
+  epochs: 100            # single model for HypB (faster than ensemble)
+  T_grid: [0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 2.0, 2.5, 3.0, 4.0, 5.0]
+
+general:
+  seed: 42
+  val_size: 5000
+  num_workers: 2

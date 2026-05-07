@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+data/
+cifar-10h/
+results/*.npy
+results/*.json
+results/figures/
+*.pt
+*.pth
+.ipynb_checkpoints/
+.venv/
+.claude/
