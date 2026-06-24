@@ -1,12 +1,20 @@
+﻿# Python
 __pycache__/
 *.pyc
-data/
-cifar-10h/
-results/*.npy
-results/*.json
-results/figures/
-*.pt
-*.pth
 .ipynb_checkpoints/
 .venv/
+
+# Local tool config
 .claude/
+
+# Datasets (large, not ours to redistribute)
+data/
+cifar-10h/
+
+# Large model outputs / arrays (keep JSONs and figures, which are small and are our results)
+*.pt
+*.pth
+results/*.npy
+results/members/
+
+# keep: results/*.json and results/figures/*.png are intentionally tracked
