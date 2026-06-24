@@ -1,63 +1,188 @@
-# Channel Dependence of Bayes-Error Proxies
+# The Calibration Channel Determines the Bayes-Error Proxy
 
-**Authors:** Shreyas P. Khandale, Adnan Siraj Rakin  
+**An Exact Law for Temperature-Induced Distortion**
+
+**Author:** Shreyas Pradeepkumar Khandale
 **Affiliation:** School of Computing, Binghamton University (SUNY)
+**Paper:** _[arXiv link — coming soon]_
 
-## What This Does
+---
 
-We show that the Bayes-error proxy `β(z) = E[min(z, 1-z)]` from
+## Overview
+
+The soft-label Bayes-error estimator `β(z) = E[min(z, 1−z)]` of
 [Ishida et al. (ICLR 2023)](https://github.com/takashiishida/irreducible)
-is **not an intrinsic task property** — it depends on the channel that
-produces the probability signal `z`.
+estimates the irreducible error of a binary task directly from probability-valued
+labels. [Ushio et al. (2025)](https://arxiv.org/abs/2505.20761) showed that this
+estimator is fragile when the probabilities are not the true posterior — even
+perfectly calibrated soft labels can give a substantially inaccurate estimate — and
+proposed isotonic calibration as a consistent remedy.
 
-## Repo Structure
+This repository **complements** that line of work by characterizing **exactly how**
+the most common post-hoc calibration map — temperature scaling — distorts the proxy.
 
-```
+The key results:
+
+- **An exact, model-free identity** reducing the temperature-scaled proxy to the
+  classifier's *margin* distribution.
+- **A bijection theorem:** holding a classifier completely fixed — same decisions,
+  same test error — temperature alone can drive the proxy to *any* value in `(0, ½)`.
+- **A two-parameter Gaussian closed form** for the entire proxy-versus-temperature
+  curve, validated to within `0.018` across three datasets.
+- **Empirical validation** on CIFAR-10, Fashion-MNIST, and SVHN (eight binary tasks):
+  the proxy varies by **56×–980×** at constant test error.
+
+The practical message: a Bayes-error proxy is interpretable only together with the
+mechanism that produced its probabilities.
+
+---
+
+## Key Result at a Glance
+
+| Dataset | Task | Test error (fixed) | β(T) range | Ratio |
+|---|---|---|---|---|
+| Fashion-MNIST | garments vs. rest | 0.0015 | [0.0002, 0.1593] | **980×** |
+| SVHN | odd vs. even | 0.0149 | [0.0012, 0.1843] | 155× |
+| CIFAR-10 | animals vs. artifacts | 0.0145 | [0.0015, 0.1897] | 130× |
+
+The test error is constant to six decimal places across every temperature; only the
+proxy moves. The closed form `β(T) ≈ Φ(−λμ / √(T² + λ²s²))` reproduces these curves
+from just two fitted parameters.
+
+---
+
+## Repository Structure
+
 src/
-  utils.py                  ← all shared functions (defined ONCE)
-  train_ensemble.py         ← Step 1: train 5 ResNet-18 models on CIFAR-10
-  hypA_channel_analysis.py  ← Step 2: human aggregation channel (CIFAR-10H)
-  hypB_temperature_sweep.py ← Step 3: calibration channel (temperature sweep)
-configs/
-  default.yaml
-results/                    ← generated outputs go here
-  figures/                  ← plots
-docs/
-  preliminary_results.pdf   ← pitch document
-```
 
-## Quick Start (Windows PowerShell)
+utils.py                    Shared functions: proxy, ECE/NLL, temperature fns, bootstrap CIs
+
+train_ensemble.py           Train 5× ResNet-18 on CIFAR-10 (Step 1)
+
+hypA_channel_analysis.py    Human-aggregation channel: CIFAR-10H vs. ensemble
+
+hypA_ensemble_ablation.py   Proxy vs. ensemble size (K = 1…5) + human channel
+
+hypB_temperature_sweep.py   Calibration channel: temperature sweep (the main result)
+
+hypB_multidataset.py        Temperature sweep across CIFAR-10, Fashion-MNIST, SVHN
+
+plot_ece_vs_proxy.py        ECE-vs-proxy decoupling figure
+
+verify_theory.py            Fit Gaussian (μ, s) and overlay the closed form on real logits
+
+configs/
+
+default.yaml                Hyperparameters and split definitions
+
+scripts/
+
+run_all.sh                  End-to-end reproduction
+
+results/
+
+*.json                      Numerical results (proxy ranges, theory verification)
+
+figures/                    Publication figures
+
+docs/
+
+preliminary_results.pdf     Project write-up
+
+> **Note on data and weights.** Datasets (CIFAR-10, Fashion-MNIST, SVHN, CIFAR-10H)
+> and trained model weights are intentionally excluded from version control. The
+> datasets download automatically on first run via `torchvision`; CIFAR-10H is
+> available from the [original repository](https://github.com/jcpeterson/cifar-10h).
+
+---
+
+## Reproducing the Results
+
+Tested on Windows (PowerShell) with an RTX 5070 Laptop GPU. A CUDA GPU is needed only
+for training the ensemble; all analysis steps run on CPU in minutes using cached logits.
+
+### Setup
 
 ```powershell
-# 1. Clone and setup
-cd C:\Users\YourName\Projects
 git clone https://github.com/sherurox/bayes-proxy-channel.git
 cd bayes-proxy-channel
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-
-# 2. Train ensemble (~60-90 min on RTX 5070)
-python src/train_ensemble.py
-
-# 3. Run HypA (~2 min, no GPU needed)
-python src/hypA_channel_analysis.py
-
-# 4. Run HypB (~2 min with cached logits)
-python src/hypB_temperature_sweep.py
-
-# 5. Check results
-dir results\figures\
 ```
 
-## Expected Outputs
+### Workflow
 
-After all three scripts:
-- `results/p10_test_ensemble.npy` — ensemble probabilities (10000 x 10)
-- `results/hypA_results.json` — proxy gaps for 4 binary splits
-- `results/hypB_results.json` — temperature sweep data
-- `results/figures/` — all publication-quality plots
+```powershell
+# Step 1 — Train the CIFAR-10 ensemble (~60–90 min on GPU; produces logits)
+python src/train_ensemble.py
+
+# Step 2 — Calibration channel: the main temperature-distortion result
+python src/hypB_temperature_sweep.py      # CIFAR-10
+python src/hypB_multidataset.py           # adds Fashion-MNIST and SVHN
+
+# Step 3 — Validate the closed-form theory against the real logits
+python src/verify_theory.py
+
+# Step 4 — Supporting analyses
+python src/hypA_channel_analysis.py       # human vs. model channel
+python src/hypA_ensemble_ablation.py      # proxy vs. ensemble size
+python src/plot_ece_vs_proxy.py           # calibration-vs-proxy decoupling
+```
+
+Or run everything end to end:
+
+```bash
+bash scripts/run_all.sh
+```
+
+### Outputs
+
+| File | Contents |
+|---|---|
+| `results/hypB_results.json` | Temperature sweep: test error and proxy per task |
+| `results/theory_verification.json` | Fitted (μ, s) and closed-form error per dataset |
+| `results/hypA_ablation_results.json` | Proxy vs. ensemble size, plus human channel |
+| `results/figures/theory_verification.png` | Closed form overlaid on the empirical proxy |
+| `results/figures/ece_vs_proxy_decoupling.png` | ECE minimum does not stabilize the proxy |
+
+---
+
+## Method in Brief
+
+1. Train a fixed binary classifier; temperature scaling `p_T(x) = σ(ℓ(x)/T)` leaves
+   its decisions — and its 0–1 test error — exactly unchanged.
+2. Sweep `T` and evaluate `β(T) = E[min(p_T, 1−p_T)]`.
+3. A margin-folding identity reduces this to `β(T) = E[σ(−|ℓ|/T)]`, exact for any
+   classifier; under a Gaussian logit model it admits the closed form above.
+4. Empirically, `β` traverses orders of magnitude while accuracy is pinned — the proxy
+   is a property of the (task, channel) pair, not the task alone.
+
+---
 
 ## References
 
-- Ishida et al., ICLR 2023 (target paper)
-- Peterson et al., ICCV 2019 (CIFAR-10H)
-- Guo et al., ICML 2017 (calibration)
+1. Ishida, Yamane, Charoenphakdee, Niu, Sugiyama. *Is the performance of my deep
+   network too good to be true? A direct approach to estimating the Bayes error in
+   binary classification.* ICLR 2023.
+2. Ushio, Ishida, Sugiyama. *Practical estimation of the optimal classification error
+   with soft labels and calibration.* arXiv:2505.20761, 2025.
+3. Guo, Pleiss, Sun, Weinberger. *On calibration of modern neural networks.* ICML 2017.
+4. Peterson, Battleday, Griffiths, Russakovsky. *Human uncertainty makes classification
+   more robust.* ICCV 2019.
+5. Cover, Hart. *Nearest neighbor pattern classification.* IEEE Trans. Information
+   Theory, 1967.
+
+---
+
+## Citation
+
+```bibtex
+@misc{khandale2026calibration,
+  title  = {The Calibration Channel Determines the Bayes-Error Proxy:
+            An Exact Law for Temperature-Induced Distortion},
+  author = {Khandale, Shreyas Pradeepkumar},
+  year   = {2026},
+  note   = {arXiv preprint}
+}
+```
