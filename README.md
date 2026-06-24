@@ -153,9 +153,13 @@ bash scripts/run_all.sh
 2. Ushio, Ishida, Sugiyama. *Practical estimation of the optimal classification error
    with soft labels and calibration.* arXiv:2505.20761, 2025.
 3. Guo, Pleiss, Sun, Weinberger. *On calibration of modern neural networks.* ICML 2017.
-4. Peterson, Battleday, Griffiths, Russakovsky. *Human uncertainty makes classification
+4. Jeong, Cardone, Dytso. *Demystifying the optimal performance of multi-class
+   classification.* NeurIPS 2023.
+5. Peterson, Battleday, Griffiths, Russakovsky. *Human uncertainty makes classification
    more robust.* ICCV 2019.
-5. Cover, Hart. *Nearest neighbor pattern classification.* IEEE Trans. Information
+6. Lakshminarayanan, Pritzel, Blundell. *Simple and scalable predictive uncertainty
+   estimation using deep ensembles.* NeurIPS 2017.
+7. Cover, Hart. *Nearest neighbor pattern classification.* IEEE Trans. Information
    Theory, 1967.
 
 ---
