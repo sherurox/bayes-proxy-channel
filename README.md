@@ -53,41 +53,26 @@ from just two fitted parameters.
 
 ## Repository Structure
 
+```
 src/
-
-utils.py                    Shared functions: proxy, ECE/NLL, temperature fns, bootstrap CIs
-
-train_ensemble.py           Train 5× ResNet-18 on CIFAR-10 (Step 1)
-
-hypA_channel_analysis.py    Human-aggregation channel: CIFAR-10H vs. ensemble
-
-hypA_ensemble_ablation.py   Proxy vs. ensemble size (K = 1…5) + human channel
-
-hypB_temperature_sweep.py   Calibration channel: temperature sweep (the main result)
-
-hypB_multidataset.py        Temperature sweep across CIFAR-10, Fashion-MNIST, SVHN
-
-plot_ece_vs_proxy.py        ECE-vs-proxy decoupling figure
-
-verify_theory.py            Fit Gaussian (μ, s) and overlay the closed form on real logits
-
+  utils.py                    Shared functions: proxy, ECE/NLL, temperature fns, bootstrap CIs
+  train_ensemble.py           Train 5× ResNet-18 on CIFAR-10 (Step 1)
+  hypA_channel_analysis.py    Human-aggregation channel: CIFAR-10H vs. ensemble
+  hypA_ensemble_ablation.py   Proxy vs. ensemble size (K = 1…5) + human channel
+  hypB_temperature_sweep.py   Calibration channel: temperature sweep (the main result)
+  hypB_multidataset.py        Temperature sweep across CIFAR-10, Fashion-MNIST, SVHN
+  plot_ece_vs_proxy.py        ECE-vs-proxy decoupling figure
+  verify_theory.py            Fit Gaussian (μ, s) and overlay the closed form on real logits
 configs/
-
-default.yaml                Hyperparameters and split definitions
-
+  default.yaml                Hyperparameters and split definitions
 scripts/
-
-run_all.sh                  End-to-end reproduction
-
+  run_all.sh                  End-to-end reproduction
 results/
-
-*.json                      Numerical results (proxy ranges, theory verification)
-
-figures/                    Publication figures
-
+  *.json                      Numerical results (proxy ranges, theory verification)
+  figures/                    Publication figures
 docs/
-
-preliminary_results.pdf     Project write-up
+  preliminary_results.pdf     Project write-up
+```
 
 > **Note on data and weights.** Datasets (CIFAR-10, Fashion-MNIST, SVHN, CIFAR-10H)
 > and trained model weights are intentionally excluded from version control. The
