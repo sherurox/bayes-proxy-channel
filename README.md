@@ -168,10 +168,12 @@ bash scripts/run_all.sh
 
 ```bibtex
 @misc{khandale2026calibration,
-  title  = {The Calibration Channel Determines the Bayes-Error Proxy:
-            An Exact Law for Temperature-Induced Distortion},
-  author = {Khandale, Shreyas Pradeepkumar},
-  year   = {2026},
-  note   = {arXiv preprint}
-}
+     title  = {The Calibration Channel Determines the Bayes-Error Proxy:
+               An Exact Law for Temperature-Induced Distortion},
+     author = {Khandale, Shreyas Pradeepkumar},
+     year   = {2026},
+     eprint = {2607.18162},
+     archivePrefix = {arXiv},
+     primaryClass = {cs.LG}
+   }
 ```
