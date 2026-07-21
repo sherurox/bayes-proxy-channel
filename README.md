@@ -4,7 +4,7 @@
 
 **Author:** Shreyas Pradeepkumar Khandale
 **Affiliation:** School of Computing, Binghamton University (SUNY)
-**Paper:** _[arXiv link — coming soon]_
+**Paper:** [arXiv:2607.18162](https://arxiv.org/abs/2607.18162)
 
 ---
 
@@ -41,13 +41,13 @@ mechanism that produced its probabilities.
 
 | Dataset | Task | Test error (fixed) | β(T) range | Ratio |
 |---|---|---|---|---|
-| Fashion-MNIST | garments vs. rest | 0.0015 | [0.0002, 0.1593] | **980×** |
-| SVHN | odd vs. even | 0.0149 | [0.0012, 0.1843] | 155× |
-| CIFAR-10 | animals vs. artifacts | 0.0145 | [0.0015, 0.1897] | 130× |
+| Fashion-MNIST | garments vs. rest | 0.0015 | [0.0001625, 0.1593] | **980×** |
+| SVHN | odd vs. even | 0.0149 | [0.001189, 0.1843] | 155× |
+| CIFAR-10 | animals vs. artifacts | 0.0145 | [0.001458, 0.1897] | 130× |
 
 The test error is constant to six decimal places across every temperature; only the
 proxy moves. The closed form `β(T) ≈ Φ(−λμ / √(T² + λ²s²))` reproduces these curves
-from just two fitted parameters.
+from just two fitted parameters. (Full eight-task table in the paper.)
 
 ---
 
@@ -161,6 +161,13 @@ bash scripts/run_all.sh
    estimation using deep ensembles.* NeurIPS 2017.
 7. Cover, Hart. *Nearest neighbor pattern classification.* IEEE Trans. Information
    Theory, 1967.
+8. Berisha, Wisler, Hero, Spanias. *Empirically estimable classification bounds based
+   on a nonparametric divergence measure.* IEEE Trans. Signal Processing, 2016.
+9. Sekeh, Oselio, Hero. *Learning to bound the multi-class Bayes error.* IEEE Trans.
+   Signal Processing, 2020.
+
+**Datasets & models:** CIFAR-10 (Krizhevsky 2009), Fashion-MNIST (Xiao et al. 2017),
+SVHN (Netzer et al. 2011), ResNet (He et al. 2016), CIFAR-10H (Peterson et al. 2019).
 
 ---
 
@@ -168,12 +175,12 @@ bash scripts/run_all.sh
 
 ```bibtex
 @misc{khandale2026calibration,
-     title  = {The Calibration Channel Determines the Bayes-Error Proxy:
-               An Exact Law for Temperature-Induced Distortion},
-     author = {Khandale, Shreyas Pradeepkumar},
-     year   = {2026},
-     eprint = {2607.18162},
-     archivePrefix = {arXiv},
-     primaryClass = {cs.LG}
-   }
+  title         = {The Calibration Channel Determines the Bayes-Error Proxy:
+                   An Exact Law for Temperature-Induced Distortion},
+  author        = {Khandale, Shreyas Pradeepkumar},
+  year          = {2026},
+  eprint        = {2607.18162},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG}
+}
 ```
