@@ -130,7 +130,7 @@ def main():
         ax.legend(fontsize=8)
         ax.grid(alpha=0.3)
 
-    fig.suptitle("Theorem 3 verification: Gaussian closed form vs exact proxy on real logits",
+    fig.suptitle("Theorem 2 verification: Gaussian closed form vs exact proxy on real logits",
                  fontsize=12)
     fig.tight_layout(rect=[0, 0, 1, 0.93])
     out_path = os.path.join(FIG_DIR, "theory_verification.png")
