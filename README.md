@@ -2,9 +2,11 @@
 
 **An Exact Law for Temperature-Induced Distortion**
 
-**Author:** Shreyas Pradeepkumar Khandale
-**Affiliation:** School of Computing, Binghamton University (SUNY)
-**Paper:** [arXiv:2607.18162](https://arxiv.org/abs/2607.18162)
+**Author:** Shreyas Pradeepkumar Khandale  
+**Affiliation:** School of Computing, Binghamton University (SUNY)  
+**Paper:** [arXiv:2607.18162](https://arxiv.org/abs/2607.18162)  
+**Venue:** Accepted poster (non-archival), [NeurIPS 2026 TAE (Trust-AI-Eval) Workshop](https://neurips.cc/virtual/2026/178281)  
+**Author page:** [shreyas-khandale.netlify.app](https://shreyas-khandale.netlify.app/)
 
 ---
 
